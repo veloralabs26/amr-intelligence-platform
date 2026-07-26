@@ -1,0 +1,326 @@
+[
+ {
+  "label": "ICU carbapenem-resistant Klebsiella",
+  "isolate_id": "I000061",
+  "national_id": "1804399648",
+  "id_type": "national_id",
+  "name": "عمر الشمري",
+  "age": 47,
+  "sex": "M",
+  "nationality": "Saudi",
+  "ward": "ICU",
+  "specimen": "Wound",
+  "facility": "King Saud Medical City",
+  "region": "Riyadh",
+  "organism": "K. pneumoniae",
+  "phenotype": "CPE",
+  "carbapenemase": "NDM",
+  "prior_abx_90d": "none",
+  "date": "2025-10-13",
+  "month": 10,
+  "panel": [
+   {
+    "antibiotic": "AMC",
+    "sir": "R",
+    "mic": "16",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "CRO",
+    "sir": "R",
+    "mic": "4",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "FEP",
+    "sir": "R",
+    "mic": "32",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "TZP",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "MEM",
+    "sir": "S",
+    "mic": "2",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "CIP",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "SXT",
+    "sir": "R",
+    "mic": "32",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "R",
+    "mic": "32",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "COL",
+    "sir": "S",
+    "mic": "2",
+    "mic_interpretable": true
+   }
+  ]
+ },
+ {
+  "label": "ICU extensively-resistant Acinetobacter",
+  "isolate_id": "I000157",
+  "national_id": "1391699590",
+  "id_type": "national_id",
+  "name": "نورة العمري",
+  "age": 50,
+  "sex": "F",
+  "nationality": "Saudi",
+  "ward": "ICU",
+  "specimen": "Respiratory",
+  "facility": "King Abdullah Medical City Makkah",
+  "region": "Makkah",
+  "organism": "A. baumannii",
+  "phenotype": "XDR",
+  "carbapenemase": "OXA-48-like",
+  "prior_abx_90d": "none",
+  "date": "2025-12-12",
+  "month": 12,
+  "panel": [
+   {
+    "antibiotic": "MEM",
+    "sir": "R",
+    "mic": "32",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "CIP",
+    "sir": "R",
+    "mic": "128",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "SXT",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "COL",
+    "sir": "R",
+    "mic": ">=256",
+    "mic_interpretable": true
+   }
+  ]
+ },
+ {
+  "label": "Outpatient ESBL E. coli urine",
+  "isolate_id": "I000088",
+  "national_id": "2009499282",
+  "id_type": "iqama",
+  "name": "Reshma Rahman",
+  "age": 54,
+  "sex": "F",
+  "nationality": "Non-Saudi",
+  "ward": "Outpatient",
+  "specimen": "Urine",
+  "facility": "King Abdullah Medical City Makkah",
+  "region": "Makkah",
+  "organism": "E. coli",
+  "phenotype": "ESBL",
+  "carbapenemase": null,
+  "prior_abx_90d": "none",
+  "date": "2024-08-06",
+  "month": 8,
+  "panel": [
+   {
+    "antibiotic": "AMC",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "R",
+    "mic": "4",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "NIT",
+    "sir": "S",
+    "mic": "0.5",
+    "mic_interpretable": true
+   }
+  ]
+ },
+ {
+  "label": "Outpatient susceptible E. coli urine",
+  "isolate_id": "I000045",
+  "national_id": "1278139702",
+  "id_type": "national_id",
+  "name": "فيصل الزهراني",
+  "age": 67,
+  "sex": "M",
+  "nationality": "Saudi",
+  "ward": "Outpatient",
+  "specimen": "Urine",
+  "facility": "King Fahad Medical City",
+  "region": "Riyadh",
+  "organism": "E. coli",
+  "phenotype": "wild_type",
+  "carbapenemase": null,
+  "prior_abx_90d": "cephalosporin",
+  "date": "2025-09-06",
+  "month": 9,
+  "panel": [
+   {
+    "antibiotic": "AMC",
+    "sir": "S",
+    "mic": "1",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "R",
+    "mic": "4",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "NIT",
+    "sir": "S",
+    "mic": "0.125",
+    "mic_interpretable": true
+   }
+  ]
+ },
+ {
+  "label": "MRSA bloodstream",
+  "isolate_id": "I000207",
+  "national_id": "2889877011",
+  "id_type": "iqama",
+  "name": "Suresh Fernandes",
+  "age": 45,
+  "sex": "M",
+  "nationality": "Non-Saudi",
+  "ward": "ED",
+  "specimen": "Blood",
+  "facility": "King Saud Medical City",
+  "region": "Riyadh",
+  "organism": "S. aureus",
+  "phenotype": "MRSA",
+  "carbapenemase": null,
+  "prior_abx_90d": "none",
+  "date": "2025-08-06",
+  "month": 8,
+  "panel": [
+   {
+    "antibiotic": "PEN",
+    "sir": "R",
+    "mic": "4",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "OXA",
+    "sir": "R",
+    "mic": "16",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "CIP",
+    "sir": "R",
+    "mic": "8",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "S",
+    "mic": "1",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "SXT",
+    "sir": "S",
+    "mic": "0.125",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "VAN",
+    "sir": "S",
+    "mic": "2",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "CLI",
+    "sir": "R",
+    "mic": "16",
+    "mic_interpretable": true
+   }
+  ]
+ },
+ {
+  "label": "Vancomycin-resistant Enterococcus",
+  "isolate_id": "I000375",
+  "national_id": "1235585674",
+  "id_type": "national_id",
+  "name": "هيا الزهراني",
+  "age": 66,
+  "sex": "F",
+  "nationality": "Saudi",
+  "ward": "Medical",
+  "specimen": "Blood",
+  "facility": "King Fahad Medical City",
+  "region": "Riyadh",
+  "organism": "E. faecium",
+  "phenotype": "VRE",
+  "carbapenemase": null,
+  "prior_abx_90d": "cephalosporin",
+  "date": "2024-10-23",
+  "month": 10,
+  "panel": [
+   {
+    "antibiotic": "AMP",
+    "sir": "S",
+    "mic": "1",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "VAN",
+    "sir": "R",
+    "mic": "32",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "TEC",
+    "sir": "R",
+    "mic": "64",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "LNZ",
+    "sir": "S",
+    "mic": "0.5",
+    "mic_interpretable": true
+   },
+   {
+    "antibiotic": "GEN",
+    "sir": "S",
+    "mic": "128",
+    "mic_interpretable": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة ذكاء مقاومة المضادات الحيوية</title>
+<style>
+__FONTS__
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1B3A;--navy2:#12305F;--ink:#152238;--mute:#5F6F86;
+  --line:#E3E9F2;--bg:#F4F7FB;--card:#fff;
+  --teal:#0E9488;--tealL:#E6F5F3;
+  --amber:#B45309;--amberL:#FEF6E7;
+  --red:#B42318;--redL:#FDECEA;
+  --blue:#1D4ED8;--blueL:#EDF2FE;
+  --green:#15803D;--greenL:#E9F7EF;
+}
+body{font-family:'PlexAr',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* ---------- synthetic data banner: never removable ---------- */
+#synth{position:sticky;top:0;z-index:100;background:#7C2D12;color:#FFEDD5;
+  text-align:center;font-size:12.5px;font-weight:600;padding:5px 12px;letter-spacing:.01em}
+
+/* ---------- shell ---------- */
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px}
+header .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  max-width:1220px;margin:0 auto}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.01em}
+header .sub{font-size:12.5px;color:#A9C0DE}
+header .spacer{flex:1}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:3px 11px;font-size:11.5px;color:#DCE7F5}
+
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:26px;z-index:90}
+nav .row{display:flex;gap:2px;max-width:1220px;margin:0 auto;padding:0 14px;overflow-x:auto}
+nav button{background:none;border:0;padding:12px 15px;font-family:inherit;font-size:14px;
+  font-weight:600;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;
+  white-space:nowrap}
+nav button.on{color:var(--navy);border-bottom-color:var(--teal)}
+
+main{max-width:1220px;margin:0 auto;padding:20px 14px 60px}
+.view{display:none}.view.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16.5px;font-weight:700;margin-bottom:4px}
+.card .hint{font-size:12.5px;color:var(--mute);margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:5px}
+select,input{width:100%;font-family:inherit;font-size:14.5px;padding:9px 11px;
+  border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--teal);outline-offset:-1px}
+.field{margin-bottom:12px}
+button.act{background:var(--navy);color:#fff;border:0;border-radius:9px;
+  padding:11px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+button.act:hover{background:var(--navy2)}
+button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);
+  border-radius:9px;padding:9px 16px;font-family:inherit;font-size:14px;
+  font-weight:700;cursor:pointer}
+
+/* ---------- decision result ---------- */
+.verdict{border-radius:12px;padding:18px 20px;margin-bottom:14px;border:2px solid}
+.verdict.go{background:var(--greenL);border-color:#A7D9BC}
+.verdict.warn{background:var(--amberL);border-color:#F0DBB0}
+.verdict.stop{background:var(--redL);border-color:#F3C7C2}
+.verdict .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  padding:3px 10px;border-radius:20px;color:#fff;margin-bottom:9px}
+.verdict.go .tag{background:var(--green)}
+.verdict.warn .tag{background:var(--amber)}
+.verdict.stop .tag{background:var(--red)}
+.verdict h3{font-size:22px;font-weight:700;line-height:1.35;margin-bottom:6px}
+.verdict p{font-size:14px;color:#3A4A61}
+.pfail{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}
+
+.alts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.alt{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:9px 12px}
+.alt .nm{font-weight:700;font-size:14.5px;min-width:150px}
+.alt .bar{flex:1;height:9px;background:#EDF1F7;border-radius:5px;overflow:hidden}
+.alt .bar i{display:block;height:100%;border-radius:5px}
+.alt .pc{font-weight:700;font-size:14px;min-width:52px;text-align:left}
+.alt.lab{background:var(--tealL);border-color:#BFE5E0}
+.alt .src{font-size:10.5px;color:var(--mute);min-width:74px;text-align:center}
+
+.drivers{display:flex;flex-direction:column;gap:6px}
+.drv{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.drv .w{min-width:190px;font-weight:600}
+.drv .t{flex:1;height:7px;background:#EDF1F7;border-radius:4px;position:relative}
+.drv .t i{position:absolute;top:0;height:100%;border-radius:4px}
+.drv .v{min-width:62px;text-align:left;font-weight:700;font-size:13px}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--navy);color:#fff;font-weight:600;padding:9px 11px;text-align:right;
+  font-size:12.5px;position:sticky;top:0}
+td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:nth-child(even) td{background:#FAFCFE}
+.sir{display:inline-block;width:26px;text-align:center;border-radius:5px;
+  font-weight:700;font-size:12.5px;padding:2px 0}
+.sir.S{background:var(--greenL);color:var(--green)}
+.sir.I{background:var(--amberL);color:var(--amber)}
+.sir.R{background:var(--redL);color:var(--red)}
+.heat{display:inline-block;padding:3px 8px;border-radius:5px;font-weight:700;font-size:12.5px}
+
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--mute);margin-top:5px;line-height:1.45}
+
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;
+  border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.pill.t{background:var(--tealL);border-color:#BFE5E0;color:#0A6F66}
+.pill.r{background:var(--redL);border-color:#F3C7C2;color:var(--red)}
+
+/* override modal */
+.mask{position:fixed;inset:0;background:rgba(11,27,58,.55);display:none;
+  align-items:center;justify-content:center;z-index:200;padding:18px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:540px;width:100%;padding:22px}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:7px}
+.modal p{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+textarea{width:100%;min-height:88px;font-family:inherit;font-size:14.5px;padding:10px;
+  border:1px solid #CBD5E1;border-radius:8px;resize:vertical}
+.modal .btns{display:flex;gap:9px;margin-top:14px;justify-content:flex-end}
+
+.src{font-size:12px;color:var(--mute);background:var(--bg);border-inline-start:3px solid var(--teal);
+  padding:8px 11px;border-radius:6px;margin-top:9px}
+.log{font-size:12.5px;background:#0B1B3A;color:#C9D9EE;border-radius:8px;padding:11px 13px;
+  direction:ltr;text-align:left;font-family:ui-monospace,monospace;overflow-x:auto;
+  white-space:pre-wrap;line-height:1.55}
+.warnbox{background:var(--amberL);border:1px solid #F0DBB0;border-radius:9px;
+  padding:11px 14px;font-size:13px;color:#7A4A08;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div id="synth">بيانات مرضى مُصطنعة · مُعايَرة على أرقام سعودية منشورة · ليست بيانات مرضى حقيقيين
+  &nbsp;·&nbsp; SYNTHETIC DATA — calibrated to published Saudi figures, not real patients</div>
+
+<header><div class="row">
+  <div>
+    <h1>منصة ذكاء مقاومة المضادات الحيوية</h1>
+    <div class="sub">دعم قرار الوصف والصرف · نموذج أولي</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge" id="bModel"></span>
+  <span class="badge" id="bData"></span>
+</div></header>
+
+<nav><div class="row">
+  <button class="on" data-v="decide">شاشة القرار</button>
+  <button data-v="board">لوحة الترشيد الدوائي</button>
+  <button data-v="ask">مساعد الإرشادات</button>
+  <button data-v="model">بطاقة النموذج</button>
+  <button data-v="audit">سجل التدقيق</button>
+</div></nav>
+
+<main>
+
+<!-- ================= DECISION ================= -->
+<section class="view on" id="v-decide">
+  <div class="card">
+    <h2>فحص قبل الصرف أو الوصف</h2>
+    <div class="hint">اختر حالة تجريبية، أو عدّل الحقول يدوياً. النموذج يقدّر احتمال فشل كل مضاد لهذا المريض تحديداً.</div>
+    <div class="field">
+      <label>حالة تجريبية جاهزة</label>
+      <select id="caseSel"></select>
+    </div>
+    <div class="g3">
+      <div class="field"><label>رقم الهوية / الإقامة</label><input id="fNid" readonly></div>
+      <div class="field"><label>القسم</label><select id="fWard"></select></div>
+      <div class="field"><label>نوع العينة</label><select id="fSpec"></select></div>
+      <div class="field"><label>الميكروب</label><select id="fOrg"></select></div>
+      <div class="field"><label>صرف مضاد خلال ٩٠ يوماً</label><select id="fPrior"></select></div>
+      <div class="field"><label>المنطقة</label><select id="fRegion"></select></div>
+      <div class="field"><label>العمر</label><input id="fAge" type="number" min="0" max="100"></div>
+      <div class="field"><label>الجنس</label><select id="fSex"></select></div>
+      <div class="field"><label>المضاد المطلوب صرفه</label><select id="fDrug"></select></div>
+    </div>
+    <button class="act" id="btnCheck">افحص الآن</button>
+  </div>
+  <div id="out"></div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="view" id="v-board">
+  <div class="g3" id="boardKpis"></div>
+  <div class="card">
+    <h2>التغطية التجريبية المتوقعة حسب القسم</h2>
+    <div class="hint">تقدير بايزي لنسبة العزلات التي يغطيها كل نظام علاجي، مع فاصل ثقة ٩٥٪. مُحتسَب عبر دالة <span class="ltr">wisca()</span> في حزمة <span class="ltr">AMR</span>.</div>
+    <div style="overflow-x:auto"><table id="tWisca"></table></div>
+  </div>
+  <div class="card">
+    <h2>خريطة المقاومة: نسبة غير الحسّاس لكل ميكروب ومضاد</h2>
+    <div class="hint">النسبة تشمل «متوسط الحساسية» مع «المقاوم»، لأن المتوسط يعني حساسية عند جرعة أعلى فقط. اختر القسم لترى الفرق.</div>
+    <div class="field" style="max-width:240px"><label>القسم</label><select id="heatWard"></select></div>
+    <div style="overflow-x:auto"><table id="tHeat"></table></div>
+  </div>
+</section>
+
+<!-- ================= GUIDELINES ================= -->
+<section class="view" id="v-ask">
+  <div class="card">
+    <h2>مساعد الإرشادات العلاجية</h2>
+    <div class="hint">استرجاع من مصادر مفتوحة الترخيص فقط. كل إجابة مرفقة بمصدرها، ويرفض المساعد ما هو خارج نطاقه.</div>
+    <div class="warnbox">هذا مرجع غير مُلزِم ولا يُصدر جرعات. القرار السريري للطبيب وحده.
+      واستُبعدت مصادر <span class="ltr">CLSI</span> و<span class="ltr">IDSA</span> و<span class="ltr">NICE</span> لأن تراخيصها تمنع الاستخدام في أنظمة الذكاء الاصطناعي.</div>
+    <div class="field"><label>سؤالك</label><input id="q" placeholder="مثال: ما الخيار الأول لعدوى مسالك بإشريكية قولونية منتجة لـ ESBL؟"></div>
+    <button class="act" id="btnAsk">اسأل</button>
+    <div id="askOut" style="margin-top:14px"></div>
+    <div style="margin-top:12px"><span class="pill" style="cursor:pointer" onclick="ex(0)">مسالك ESBL</span>
+      <span class="pill" style="cursor:pointer" onclick="ex(1)">تجرثم دم MRSA</span>
+      <span class="pill" style="cursor:pointer" onclick="ex(2)">كلبسيلا مقاومة للكاربابينيم</span>
+      <span class="pill" style="cursor:pointer" onclick="ex(3)">سؤال خارج النطاق</span></div>
+  </div>
+</section>
+
+<!-- ================= MODEL CARD ================= -->
+<section class="view" id="v-model">
+  <div class="card">
+    <h2>بطاقة النموذج · ما يفعله وما لا يفعله</h2>
+    <div class="hint">كل رقم هنا مقيس على منشآت لم يرها النموذج أثناء التدريب.</div>
+    <div class="g3" id="mKpis"></div>
+    <div style="margin-top:16px" class="g2">
+      <div>
+        <h2 style="font-size:15px;margin-bottom:8px">نقاط التشغيل: مقايضة بين الاكتشاف وإرهاق التنبيهات</h2>
+        <div style="overflow-x:auto"><table id="tOps"></table></div>
+        <div class="src" style="border-inline-start-color:var(--amber)">
+          <b>لم نختر الحد الذي يجمّل الأرقام.</b> مقياس F1 يبلغ أعلى قيمة عند حد ٠٫٣٠،
+          لكنه ينبّه على نحو ٦٤٪ من الوصفات، وهذا تحديداً ما يجعل أنظمة دعم القرار
+          تُطفأ خلال سنة. اخترنا ٠٫٤٥ لأنه يُبقي معدل التنبيه في حدود الثلث مع
+          اكتشاف أغلب حالات الفشل. الجدول كامل هنا لتحكموا بأنفسكم.
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:15px;margin-bottom:8px">المعايرة: المتوقع مقابل الملاحظ</h2>
+        <div style="overflow-x:auto"><table id="tCal"></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>قيود صريحة</h2>
+    <div id="limits"></div>
+  </div>
+</section>
+
+<!-- ================= AUDIT ================= -->
+<section class="view" id="v-audit">
+  <div class="card">
+    <h2>سجل التدقيق</h2>
+    <div class="hint">كل فحص وكل تجاوز يُسجَّل. هذا السجل هو الأثر النظامي اليوم، وبيانات تدريب دقة التنبيه غداً.</div>
+    <div class="log" id="auditLog">(لا يوجد نشاط بعد)</div>
+    <div style="margin-top:12px"><button class="ghost" id="btnExport">تصدير السجل JSON</button></div>
+  </div>
+</section>
+
+</main>
+
+<!-- override modal -->
+<div class="mask" id="mask"><div class="modal">
+  <h3>تجاوز التنبيه</h3>
+  <p>النظام لا يمنع أبداً. اكتب مبرراً سريرياً وستتم المتابعة، ويُسجَّل المبرر باسمك ووقته.</p>
+  <textarea id="reason" placeholder="مثال: نتيجة الزرع من البول ولا تحكم عدوى الدم الحالية؛ البديل غير متوفر."></textarea>
+  <div class="btns">
+    <button class="ghost" id="btnCancel">إلغاء</button>
+    <button class="act" id="btnConfirm">تأكيد التجاوز والمتابعة</button>
+  </div>
+</div></div>
+
+<script>
+const MODEL=__MODEL__, CASES=__CASES__, COV=__COV__, SURV=__SURV__,
+      METRICS=__METRICS__, KB=__KB__;
+
+/* ---------- exact LightGBM scoring, verified to 8.6e-07 vs Python ---------- */
+const FIDX={}; MODEL.features.forEach((f,i)=>FIDX[f]=i);
+function vec(o){
+  const x=new Float64Array(MODEL.features.length);
+  MODEL.cats.forEach(c=>{const k=c+"="+o[c]; if(k in FIDX) x[FIDX[k]]=1;});
+  MODEL.nums.forEach(n=>{x[FIDX[n]]=+o[n]||0;});
+  return x;
+}
+function raw(x){let s=0;
+  for(const t of MODEL.trees){let n=t;
+    while(n.v===undefined) n = x[n.f]<=n.t ? n.l : n.r;
+    s+=n.v;} return s;}
+const sig=z=>1/(1+Math.exp(-z));
+const pFail=o=>sig(raw(vec(o)));
+
+/* counterfactual attribution: what does this feature add versus the
+   population-typical value? honest, and more readable than SHAP for a clinician */
+const TYPICAL={ward:"Outpatient",prior_abx_90d:"none",specimen:"Urine",
+               region:"Riyadh",sex:"M",nationality:"Saudi"};
+const AR_F={ward:"القسم",prior_abx_90d:"تعرّض دوائي سابق",specimen:"نوع العينة",
+            organism:"الميكروب",region:"المنطقة",age:"العمر",sex:"الجنس",
+            nationality:"الجنسية",antibiotic:"المضاد"};
+function drivers(o){
+  const p0=pFail(o), out=[];
+  for(const k in TYPICAL){
+    if(o[k]===TYPICAL[k]) continue;
+    const alt={...o}; alt[k]=TYPICAL[k];
+    out.push({k:AR_F[k]||k, from:o[k], d:(p0-pFail(alt))*100});
+  }
+  const a2={...o, age:45};
+  if(Math.abs(o.age-45)>12) out.push({k:AR_F.age, from:o.age, d:(p0-pFail(a2))*100});
+  return out.filter(r=>Math.abs(r.d)>=0.8).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5);
+}
+
+/* ---------- Arabic labels ---------- */
+const AR_W={Outpatient:"عيادات خارجية",ED:"طوارئ",Medical:"باطنية",Surgical:"جراحة",ICU:"عناية حرجة"};
+const AR_S={Urine:"بول",Blood:"دم",Respiratory:"تنفسي",Wound:"جرح"};
+const AR_P={none:"لا يوجد",penicillin:"بنسلين",cephalosporin:"سيفالوسبورين",
+            fluoroquinolone:"فلوروكينولون",carbapenem:"كاربابينيم",macrolide:"ماكرولايد"};
+const AR_D={AMC:"أموكسيسيلين/كلافولانيك",CRO:"سيفترياكسون",FEP:"سيفيبيم",
+  TZP:"بيبراسيلين/تازوباكتام",MEM:"ميروبينيم",CIP:"سيبروفلوكساسين",
+  SXT:"تراي‑ميثوبريم/سلفا",GEN:"جنتاميسين",NIT:"نيتروفورانتوين",COL:"كوليستين",
+  VAN:"فانكومايسين",CAZ:"سيفتازيديم",PEN:"بنسلين",OXA:"أوكساسيلين",FOX:"سيفوكسيتين",
+  AMP:"أمبيسيلين",TEC:"تيكوبلانين",LNZ:"لاينزوليد",CLI:"كليندامايسين"};
+const AR_SEX={M:"ذكر",F:"أنثى"};
+const arD=d=>AR_D[d]?AR_D[d]+" ("+d+")":d;
+const fmt=v=>v.toFixed(0);
+
+/* ---------- state ---------- */
+let CUR=null, AUDIT=[], PENDING=null;
+const $=id=>document.getElementById(id);
+const opt=(el,arr,lab)=>{el.innerHTML=arr.map(v=>`<option value="${v}">${lab?lab(v):v}</option>`).join("")};
+
+/* ---------- init ---------- */
+const L=MODEL.levels;
+opt($('fWard'),L.ward,v=>AR_W[v]||v);
+opt($('fSpec'),L.specimen,v=>AR_S[v]||v);
+opt($('fOrg'),L.organism);
+opt($('fPrior'),L.prior_abx_90d,v=>AR_P[v]||v);
+opt($('fRegion'),L.region);
+opt($('fSex'),L.sex,v=>AR_SEX[v]||v);
+opt($('fDrug'),L.antibiotic,arD);
+opt($('caseSel'),CASES.map((c,i)=>i),i=>CASES[i].label);
+opt($('heatWard'),[...new Set(SURV.map(s=>s.ward))],v=>AR_W[v]||v);
+$('bModel').textContent=`النموذج: ${MODEL.n_trees} شجرة · AUC ${METRICS.auc_chosen_agent} على منشآت غير مرئية`;
+$('bData').textContent=`${CASES.length} حالة تجريبية`;
+
+function loadCase(i){
+  const c=CASES[i]; CUR=c;
+  $('fNid').value=c.national_id; $('fWard').value=c.ward; $('fSpec').value=c.specimen;
+  $('fOrg').value=c.organism; $('fPrior').value=c.prior_abx_90d;
+  $('fRegion').value=c.region; $('fAge').value=c.age; $('fSex').value=c.sex;
+  const onPanel=c.panel.map(p=>p.antibiotic);
+  const def=["CRO","TZP","AMC","CIP","MEM","VAN"].find(d=>onPanel.includes(d))||onPanel[0];
+  $('fDrug').value=def; $('out').innerHTML="";
+}
+$('caseSel').onchange=e=>loadCase(+e.target.value);
+loadCase(0);
+
+function form(){
+  return {organism:$('fOrg').value, antibiotic:$('fDrug').value, ward:$('fWard').value,
+    specimen:$('fSpec').value, prior_abx_90d:$('fPrior').value, region:$('fRegion').value,
+    sex:$('fSex').value, nationality:CUR?CUR.nationality:"Saudi",
+    age:+$('fAge').value, month:CUR?CUR.month:6};
+}
+
+/* ---------- the decision ---------- */
+function check(){
+  const o=form(), T=MODEL.threshold;
+  const p=pFail(o);
+  // does this patient have a lab result for the requested agent?
+  const lab=CUR? CUR.panel.find(x=>x.antibiotic===o.antibiotic) : null;
+  const labSaysFail = lab && lab.sir!=="S";
+
+  // rank every agent on this patient's panel by predicted failure
+  const cands=(CUR?CUR.panel.map(x=>x.antibiotic):L.antibiotic);
+  const all=cands.map(d=>{
+    const pp=pFail({...o,antibiotic:d});
+    const lb=CUR?CUR.panel.find(x=>x.antibiotic===d):null;
+    return {d, p:pp, sir:lb?lb.sir:null, mic:lb?lb.mic:null};
+  });
+  // HARD RULE: a laboratory result outranks the model. An agent the lab has
+  // called I or R is never offered as an alternative, whatever the model says.
+  const ranked = all.filter(r=>r.sir===null || r.sir==="S")
+                    .sort((a,b)=>(a.sir==="S"?0:1)-(b.sir==="S"?0:1) || a.p-b.p);
+  const excluded = all.filter(r=>r.sir==="I"||r.sir==="R");
+
+  let cls,tag,head,body;
+  if(labSaysFail){
+    cls="stop"; tag="تنبيه مُشدَّد · نتيجة مخبرية مؤكدة";
+    head=`المختبر أثبت أن هذا الميكروب ${lab.sir==="R"?"مقاوم":"متوسط الحساسية"} لـ ${arD(o.antibiotic)}`;
+    body=`نتيجة الزرع لهذا المريض: <b>${lab.sir}</b> بتركيز مثبط <span class="num">${lab.mic}</span> ملغم/لتر. هذه ليست تقديراً بل نتيجة قياس.`;
+  } else if(p>T){
+    cls="warn"; tag="تنبيه · تقدير النموذج";
+    head=`${arD(o.antibiotic)}: احتمال الفشل ${fmt(p*100)}٪ لهذا المريض`;
+    body=`أعلى من حد التنبيه (${fmt(T*100)}٪). لا توجد نتيجة مخبرية مؤكدة لهذا المضاد، وهذا تقدير احتمالي لا قياس.`;
+  } else {
+    cls="go"; tag="موافق";
+    head=`لا مانع من ${arD(o.antibiotic)}`;
+    body=`احتمال الفشل المقدَّر ${fmt(p*100)}٪، أقل من حد التنبيه. <b>لا يعني هذا ضماناً</b>: لا توجد سجلات في المصادر المرتبطة تنفي المقاومة.`;
+  }
+
+  const drv=drivers(o);
+  const best=ranked.filter(r=>r.d!==o.antibiotic).slice(0,5);
+
+  $('out').innerHTML=`
+  <div class="verdict ${cls}">
+    <span class="tag">${tag}</span>
+    <div style="display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <h3>${head}</h3><p>${body}</p>
+      </div>
+      <div style="text-align:center">
+        ${labSaysFail
+          ? `<div class="pfail" style="color:var(--red);font-size:34px">${lab.sir}</div>
+             <div style="font-size:11.5px;color:var(--mute);margin-top:3px">مؤكد مخبرياً<br>لا حاجة لتقدير</div>`
+          : `<div class="pfail num" style="color:${cls==='go'?'var(--green)':'var(--amber)'}">${fmt(p*100)}%</div>
+             <div style="font-size:11.5px;color:var(--mute);margin-top:3px">احتمال الفشل</div>`}
+      </div>
+    </div>
+    ${cls!=="go"?`<div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
+      <button class="act" onclick="askOverride()">تجاوز بمبرر سريري والمتابعة</button>
+      <button class="ghost" onclick="switchTo()">اختر بديلاً</button></div>
+      <div style="font-size:12px;color:var(--mute);margin-top:8px">النظام لا يمنع الطبيب. التجاوز متاح دائماً ويُسجَّل.</div>`:""}
+  </div>
+
+  <div class="g2">
+    <div class="card"><h2>بدائل مرتّبة</h2>
+      <div class="hint">مرتّبة باحتمال الفشل. الصفوف الخضراء لها نتيجة مخبرية لهذا المريض.</div>
+      <div class="alts">${best.length?best.map(r=>{
+        const c=r.p<0.2?'var(--green)':r.p<0.5?'var(--amber)':'var(--red)';
+        return `<div class="alt ${r.sir?'lab':''}">
+          <span class="nm">${arD(r.d)}</span>
+          <span class="src">${r.sir?`مختبر <span class="sir ${r.sir}">${r.sir}</span>`:'تقدير'}</span>
+          <span class="bar"><i style="width:${Math.max(2,r.p*100)}%;background:${c}"></i></span>
+          <span class="pc num" style="color:${c}">${fmt(r.p*100)}%</span></div>`}).join("")
+        :`<p style="font-size:13.5px;color:var(--red)"><b>لا يوجد بديل آمن على هذه اللوحة.</b>
+          استشارة الأمراض المعدية مطلوبة، وقد يحتاج الأمر توسيع لوحة الحساسية.</p>`}</div>
+      ${excluded.length?`<div class="src" style="border-inline-start-color:var(--red)">
+        <b>مستثنى بقرار المختبر، لا بالنموذج:</b>
+        <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px">${excluded.map(r=>
+          `<span class="pill r">${r.d} <span class="sir ${r.sir}">${r.sir}</span></span>`).join("")}</div>
+        <div style="margin-top:6px">نتيجة الزرع تتقدّم على تقدير النموذج دائماً. هذه الأدوية لا تُقترح مهما كان احتمالها المحسوب.</div>
+      </div>`:""}
+    </div>
+    <div class="card"><h2>ما الذي رفع الاحتمال</h2>
+      <div class="hint">فرق الاحتمال عند إرجاع كل عامل إلى القيمة الشائعة في السكان. طريقة مقابلة مضادة، لا SHAP.</div>
+      ${drv.length?`<div class="drivers">${drv.map(r=>{
+        const w=Math.min(100,Math.abs(r.d)*2.4), pos=r.d>0;
+        return `<div class="drv"><span class="w">${r.k}: ${AR_W[r.from]||AR_P[r.from]||AR_S[r.from]||r.from}</span>
+        <span class="t"><i style="${pos?'right':'left'}:50%;width:${w/2}%;background:${pos?'var(--red)':'var(--green)'}"></i></span>
+        <span class="v num" style="color:${pos?'var(--red)':'var(--green)'}">${r.d>0?'+':''}${r.d.toFixed(1)} نقطة</span></div>`}).join("")}</div>`
+        :`<p style="font-size:13.5px;color:var(--mute)">لا عوامل بارزة: هذا المريض قريب من الحالة النموذجية.</p>`}
+      ${CUR?`<div class="src"><b>لوحة الحساسية المخبرية لهذا المريض</b> · ${CUR.organism}
+        ${CUR.phenotype?` · النمط: ${CUR.phenotype}`:''}${CUR.carbapenemase?` · الإنزيم: ${CUR.carbapenemase}`:''}
+        <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:5px">${CUR.panel.map(x=>
+          `<span class="pill">${x.antibiotic} <span class="sir ${x.sir}">${x.sir}</span></span>`).join("")}</div></div>`:''}
+    </div>
+  </div>`;
+  logAudit({event:cls==="go"?"approved":"alerted", drug:o.antibiotic,
+            p_fail:+(p).toFixed(4), organism:o.organism, ward:o.ward,
+            lab_result:lab?lab.sir:null, threshold:T});
+}
+$('btnCheck').onclick=check;
+window.switchTo=()=>{const o=form();
+  const cand=(CUR?CUR.panel.map(x=>x.antibiotic):L.antibiotic)
+    .map(d=>{const lb=CUR?CUR.panel.find(x=>x.antibiotic===d):null;
+             return {d,p:pFail({...o,antibiotic:d}),sir:lb?lb.sir:null};})
+    .filter(r=>r.sir===null||r.sir==="S")
+    .sort((a,b)=>(a.sir==="S"?0:1)-(b.sir==="S"?0:1) || a.p-b.p);
+  if(!cand.length){alert("لا يوجد بديل حسّاس على لوحة هذا المريض. استشارة الأمراض المعدية مطلوبة.");return;}
+  $('fDrug').value=cand[0].d; check();};
+
+/* ---------- override, always permitted ---------- */
+window.askOverride=()=>{PENDING=form(); $('reason').value=""; $('mask').classList.add('on');};
+$('btnCancel').onclick=()=>$('mask').classList.remove('on');
+$('btnConfirm').onclick=()=>{
+  const t=$('reason').value.trim();
+  if(t.length<10){alert("المبرر السريري مطلوب (١٠ أحرف على الأقل).");return;}
+  logAudit({event:"override", drug:PENDING.antibiotic, organism:PENDING.organism,
+            ward:PENDING.ward, p_fail:+pFail(PENDING).toFixed(4), reason:t});
+  $('mask').classList.remove('on');
+  $('out').insertAdjacentHTML('afterbegin',
+    `<div class="verdict go"><span class="tag">تم التجاوز</span>
+     <h3>سُمح بالمتابعة، وسُجّل المبرر</h3>
+     <p>المبرر: «${t.replace(/</g,'&lt;')}» — مُخزَّن في سجل التدقيق مع الطابع الزمني ومعرّف النموذج.</p></div>`);
+};
+
+/* ---------- audit ---------- */
+function logAudit(e){
+  AUDIT.push({ts:new Date().toISOString(), model_trees:MODEL.n_trees, ...e});
+  $('auditLog').textContent=AUDIT.slice(-14).map(x=>JSON.stringify(x)).join("\n");
+}
+$('btnExport').onclick=()=>{
+  const b=new Blob([JSON.stringify(AUDIT,null,1)],{type:"application/json"});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+  a.download="amr_audit_log.json"; a.click();};
+
+/* ---------- dashboard ---------- */
+(function(){
+  const w=COV.wisca, cols=Object.keys(w[0]).filter(k=>k!=="ward");
+  $('tWisca').innerHTML=`<tr><th>القسم</th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`+
+    w.map(r=>`<tr><td><b>${AR_W[r.ward]||r.ward}</b></td>${cols.map(c=>{
+      const m=String(r[c]).match(/^([\d.]+)%/); const v=m?+m[1]:null;
+      const col=v===null?'':v>=85?'var(--greenL)':v>=65?'var(--amberL)':'var(--redL)';
+      return `<td style="background:${col}"><span class="num">${r[c]}</span></td>`}).join("")}</tr>`).join("");
+
+  const kp=[["نسبة العلاج التجريبي غير المغطّى", (METRICS.chosen_fail_rate*100).toFixed(1)+"%",
+             "من الوصفات التجريبية في البيانات لم يكن المضاد المختار فعّالاً ضد العزلة"],
+            ["يكتشفها النموذج", (METRICS.recommended.recall*100).toFixed(0)+"%",
+             "من حالات الفشل هذه يُنبّه عليها النموذج عند حد "+(METRICS.recommended.threshold*100).toFixed(0)+"٪"],
+            ["معدل التنبيه", (METRICS.recommended.alert_rate*100).toFixed(0)+"%",
+             "من الوصفات تُنتج تنبيهاً — مقياسنا الأساسي ضد إرهاق التنبيهات"]];
+  $('boardKpis').innerHTML=kp.map(([l,v,s])=>
+    `<div class="kpi"><div class="v num">${v}</div><div class="l"><b>${l}</b><br>${s}</div></div>`).join("");
+
+  function heat(ward){
+    const rows=SURV.filter(s=>s.ward===ward);
+    const orgs=[...new Set(rows.map(r=>r.organism))].sort();
+    const abs=[...new Set(rows.map(r=>r.antibiotic))];
+    const map={}; rows.forEach(r=>map[r.organism+"|"+r.antibiotic]=r);
+    $('tHeat').innerHTML=`<tr><th>الميكروب</th>${abs.map(a=>`<th>${a}</th>`).join("")}</tr>`+
+      orgs.map(o=>`<tr><td><b>${o}</b></td>${abs.map(a=>{
+        const c=map[o+"|"+a]; if(!c) return `<td style="color:#C3CEDD">—</td>`;
+        const v=c.pct, bg=v>=70?'#FDECEA':v>=40?'#FEF6E7':'#E9F7EF',
+              fg=v>=70?'#B42318':v>=40?'#B45309':'#15803D';
+        return `<td><span class="heat num" style="background:${bg};color:${fg}">${v}%</span>
+                <div style="font-size:10px;color:var(--mute)">n=<span class="num">${c.count}</span></div></td>`}).join("")}</tr>`).join("");
+  }
+  $('heatWard').onchange=e=>heat(e.target.value);
+  heat($('heatWard').value);
+})();
+
+/* ---------- model card ---------- */
+(function(){
+  const M=METRICS;
+  $('mKpis').innerHTML=[
+    ["AUC على «هل سيفشل هذا المضاد»", M.auc_chosen_agent,
+     `المهمة الحقيقية للمنتج. ${M.n_chosen.toLocaleString()} وصفة في منشآت غير مرئية.`],
+    ["AUC عام على كل أزواج ميكروب‑مضاد", M.auc,
+     `مقابل ${M.baseline_auc} لمتوسط الأنتيبيوجرام. الفرق صغير عن قصد ومذكور.`],
+    ["درجة براير", M.brier, "جودة معايرة الاحتمالات. الأقل أفضل."]
+  ].map(([l,v,s])=>`<div class="kpi"><div class="v num">${v}</div>
+     <div class="l"><b>${l}</b><br>${s}</div></div>`).join("");
+
+  $('tOps').innerHTML=`<tr><th>الحد</th><th>معدل التنبيه</th><th>يكتشف</th><th>دقة التنبيه</th></tr>`+
+    M.operating_points.map(o=>`<tr style="${o.threshold===M.recommended.threshold?'background:var(--tealL)':''}">
+      <td class="num">${o.threshold}</td><td class="num">${(o.alert_rate*100).toFixed(1)}%</td>
+      <td class="num">${(o.recall*100).toFixed(1)}%</td>
+      <td class="num">${(o.precision*100).toFixed(1)}%</td></tr>`).join("");
+
+  $('tCal').innerHTML=`<tr><th>المتوقع</th><th>الملاحظ</th></tr>`+
+    M.calibration.map(c=>`<tr><td class="num">${(c.predicted*100).toFixed(1)}%</td>
+      <td class="num">${(c.observed*100).toFixed(1)}%</td></tr>`).join("");
+
+  $('limits').innerHTML=`<ul style="padding-inline-start:20px;font-size:14px;line-height:1.75">
+    <li><b>البيانات مُصطنعة.</b> فالأرقام أعلاه تتحقق من صحة المسار البرمجي، <b>لا من الأداء السريري</b>. التحقق السريري يحتاج بيانات مخبرية حقيقية وتجربة مستقبلية.</li>
+    <li><b>التقسيم على مستوى المنشأة</b> لا عشوائياً، لأن التقسيم العشوائي يُسرّب أنماط المقاومة داخل المنشأة ويرفع الأداء زوراً.</li>
+    <li><b>في اختيار الدواء لا يتفوّق النموذج على الأنتيبيوجرام.</b> قِسنا ذلك: النتيجتان متطابقتان تقريباً. قيمته في <b>التحذير من فشل الخيار القائم</b>، وهناك يبلغ AUC ${M.auc_chosen_agent}.</li>
+    <li><b>«متوسط الحساسية» يُحسب فشلاً</b>، لأنه يعني حساسية عند جرعة أعلى فقط.</li>
+    <li><b>لا يُصدر جرعات، ولا يمنع طبيباً، ولا يستبدل الزرع والحساسية.</b></li>
+    <li>ما لم نبنِه: نموذج أهمية التنبيه يحتاج سجل تجاوزات حقيقياً من تشغيل فعلي، ولا نستطيع تصنيعه بأمانة.</li></ul>`;
+})();
+
+/* ---------- guideline retrieval ---------- */
+function norm(s){return s.replace(/[ً-ْٰ]/g,"").replace(/[إأآا]/g,"ا")
+  .replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();}
+function ask(){
+  const q=norm($('q').value.trim());
+  if(!q){$('askOut').innerHTML="";return;}
+  const toks=new Set(q.split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  // short keys must match a whole word: substring matching on a 2-letter
+  // token silently matches unrelated questions
+  const hit=k=>{const kn=norm(k);
+    if(kn.includes(" ")) return q.includes(kn);
+    return kn.length<=3 ? toks.has(kn) : (q.includes(kn)||toks.has(kn));};
+  const scored=KB.map(e=>{
+    let s=0; e.keys.forEach(k=>{if(hit(k)) s+=k.length;});
+    return {e,s};}).filter(x=>x.s>=4).sort((a,b)=>b.s-a.s);
+  if(!scored.length){
+    $('askOut').innerHTML=`<div class="verdict warn"><span class="tag">خارج النطاق</span>
+      <h3>لا أستطيع الإجابة على هذا</h3>
+      <p>سؤالك خارج نطاق المصادر المُرخَّصة المحمَّلة. لا أخمّن في مسائل سريرية: الرفض هو السلوك الصحيح هنا.
+      النطاق المتاح: اختيار المضاد التجريبي للعدوى المقاومة الشائعة، وتفسير الحساسية، وتصنيف الاستخدام.</p></div>`;
+    logAudit({event:"guideline_refused", q:$('q').value.slice(0,80)}); return;}
+  const e=scored[0].e;
+  $('askOut').innerHTML=`<div class="card" style="margin-bottom:0;border-color:#BFE5E0;background:var(--tealL)">
+    <div style="font-size:11.5px;font-weight:700;color:#0A6F66;letter-spacing:.05em;margin-bottom:7px">إجابة مُستندة إلى مصدر</div>
+    <h2 style="margin-bottom:8px">${e.q}</h2>
+    <div style="font-size:14.5px;line-height:1.8">${e.a}</div>
+    <div class="src"><b>المصدر:</b> ${e.src}<br><b>الترخيص:</b> ${e.lic}</div>
+    <div style="font-size:12px;color:var(--mute);margin-top:9px">مرجعي غير مُلزِم. لا جرعات. راجع الحالة سريرياً.</div></div>`;
+  logAudit({event:"guideline_answered", q:$('q').value.slice(0,80), source:e.src});
+}
+$('btnAsk').onclick=ask;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+const EXQ=["ما الخيار الأول لعدوى مسالك بإشريكية قولونية منتجة لـ ESBL؟",
+           "ما علاج تجرثم الدم بالمكورات العنقودية الذهبية المقاومة للميثيسيلين MRSA؟",
+           "كلبسيلا مقاومة للكاربابينيم، ما الخيارات؟",
+           "ما أفضل علاج لارتفاع ضغط الدم؟"];
+window.ex=i=>{$('q').value=EXQ[i]; ask();};
+
+/* ---------- nav ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('v-'+b.dataset.v).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});});
+
+check();
+</script>
+</body>
+</html>

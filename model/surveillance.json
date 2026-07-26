@@ -1,0 +1,1297 @@
+[
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "CIP",
+  "ward": "ED",
+  "pct": 43.0,
+  "count": 107
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "CIP",
+  "ward": "ICU",
+  "pct": 81.2,
+  "count": 85
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "CIP",
+  "ward": "Medical",
+  "pct": 66.7,
+  "count": 159
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "CIP",
+  "ward": "Outpatient",
+  "pct": 45.6,
+  "count": 147
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "CIP",
+  "ward": "Surgical",
+  "pct": 71.3,
+  "count": 94
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "COL",
+  "ward": "ED",
+  "pct": 4.7,
+  "count": 107
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "COL",
+  "ward": "ICU",
+  "pct": 4.7,
+  "count": 85
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "COL",
+  "ward": "Medical",
+  "pct": 3.8,
+  "count": 159
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "COL",
+  "ward": "Outpatient",
+  "pct": 3.4,
+  "count": 147
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "COL",
+  "ward": "Surgical",
+  "pct": 5.3,
+  "count": 94
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "GEN",
+  "ward": "ED",
+  "pct": 34.5,
+  "count": 110
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "GEN",
+  "ward": "ICU",
+  "pct": 69.8,
+  "count": 86
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "GEN",
+  "ward": "Medical",
+  "pct": 54.5,
+  "count": 165
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "GEN",
+  "ward": "Outpatient",
+  "pct": 32.0,
+  "count": 181
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "GEN",
+  "ward": "Surgical",
+  "pct": 64.2,
+  "count": 95
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "MEM",
+  "ward": "ED",
+  "pct": 32.7,
+  "count": 107
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "MEM",
+  "ward": "ICU",
+  "pct": 81.2,
+  "count": 85
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "MEM",
+  "ward": "Medical",
+  "pct": 62.3,
+  "count": 159
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "MEM",
+  "ward": "Outpatient",
+  "pct": 32.0,
+  "count": 147
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "MEM",
+  "ward": "Surgical",
+  "pct": 68.1,
+  "count": 94
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "SXT",
+  "ward": "ED",
+  "pct": 49.5,
+  "count": 107
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "SXT",
+  "ward": "ICU",
+  "pct": 87.1,
+  "count": 85
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "SXT",
+  "ward": "Medical",
+  "pct": 67.9,
+  "count": 159
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "SXT",
+  "ward": "Outpatient",
+  "pct": 49.0,
+  "count": 147
+ },
+ {
+  "organism": "A. baumannii",
+  "antibiotic": "SXT",
+  "ward": "Surgical",
+  "pct": 72.3,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "AMC",
+  "ward": "ED",
+  "pct": 23.1,
+  "count": 173
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "AMC",
+  "ward": "ICU",
+  "pct": 35.0,
+  "count": 163
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "AMC",
+  "ward": "Medical",
+  "pct": 29.0,
+  "count": 297
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "AMC",
+  "ward": "Outpatient",
+  "pct": 11.0,
+  "count": 1232
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "AMC",
+  "ward": "Surgical",
+  "pct": 25.8,
+  "count": 190
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CIP",
+  "ward": "ED",
+  "pct": 32.7,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CIP",
+  "ward": "ICU",
+  "pct": 52.1,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CIP",
+  "ward": "Medical",
+  "pct": 44.4,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CIP",
+  "ward": "Outpatient",
+  "pct": 32.6,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CIP",
+  "ward": "Surgical",
+  "pct": 34.4,
+  "count": 93
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CRO",
+  "ward": "ED",
+  "pct": 39.3,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CRO",
+  "ward": "ICU",
+  "pct": 46.8,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CRO",
+  "ward": "Medical",
+  "pct": 35.6,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CRO",
+  "ward": "Outpatient",
+  "pct": 46.1,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "CRO",
+  "ward": "Surgical",
+  "pct": 35.5,
+  "count": 93
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "FEP",
+  "ward": "ED",
+  "pct": 38.3,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "FEP",
+  "ward": "ICU",
+  "pct": 64.9,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "FEP",
+  "ward": "Medical",
+  "pct": 48.1,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "FEP",
+  "ward": "Outpatient",
+  "pct": 32.6,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "FEP",
+  "ward": "Surgical",
+  "pct": 39.8,
+  "count": 93
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "GEN",
+  "ward": "ED",
+  "pct": 36.4,
+  "count": 173
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "GEN",
+  "ward": "ICU",
+  "pct": 39.9,
+  "count": 163
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "GEN",
+  "ward": "Medical",
+  "pct": 42.4,
+  "count": 297
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "GEN",
+  "ward": "Outpatient",
+  "pct": 31.7,
+  "count": 1232
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "GEN",
+  "ward": "Surgical",
+  "pct": 40.5,
+  "count": 190
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "MEM",
+  "ward": "ED",
+  "pct": 2.8,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "MEM",
+  "ward": "ICU",
+  "pct": 13.8,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "MEM",
+  "ward": "Medical",
+  "pct": 6.9,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "MEM",
+  "ward": "Outpatient",
+  "pct": 7.9,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "MEM",
+  "ward": "Surgical",
+  "pct": 8.6,
+  "count": 93
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "NIT",
+  "ward": "ED",
+  "pct": 10.6,
+  "count": 66
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "NIT",
+  "ward": "ICU",
+  "pct": 7.2,
+  "count": 69
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "NIT",
+  "ward": "Medical",
+  "pct": 16.1,
+  "count": 137
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "NIT",
+  "ward": "Outpatient",
+  "pct": 7.9,
+  "count": 1143
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "NIT",
+  "ward": "Surgical",
+  "pct": 12.4,
+  "count": 97
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "SXT",
+  "ward": "ED",
+  "pct": 44.9,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "SXT",
+  "ward": "ICU",
+  "pct": 52.1,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "SXT",
+  "ward": "Medical",
+  "pct": 49.4,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "SXT",
+  "ward": "Outpatient",
+  "pct": 37.1,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "SXT",
+  "ward": "Surgical",
+  "pct": 40.9,
+  "count": 93
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "TZP",
+  "ward": "ED",
+  "pct": 10.3,
+  "count": 107
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "TZP",
+  "ward": "ICU",
+  "pct": 22.3,
+  "count": 94
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "TZP",
+  "ward": "Medical",
+  "pct": 15.6,
+  "count": 160
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "TZP",
+  "ward": "Outpatient",
+  "pct": 21.3,
+  "count": 89
+ },
+ {
+  "organism": "E. coli",
+  "antibiotic": "TZP",
+  "ward": "Surgical",
+  "pct": 20.4,
+  "count": 93
+ },
+ {
+  "organism": "E. faecium",
+  "antibiotic": "AMP",
+  "ward": "Medical",
+  "pct": 20.0,
+  "count": 35
+ },
+ {
+  "organism": "E. faecium",
+  "antibiotic": "GEN",
+  "ward": "Medical",
+  "pct": 2.9,
+  "count": 35
+ },
+ {
+  "organism": "E. faecium",
+  "antibiotic": "LNZ",
+  "ward": "Medical",
+  "pct": 0.0,
+  "count": 35
+ },
+ {
+  "organism": "E. faecium",
+  "antibiotic": "TEC",
+  "ward": "Medical",
+  "pct": 34.3,
+  "count": 35
+ },
+ {
+  "organism": "E. faecium",
+  "antibiotic": "VAN",
+  "ward": "Medical",
+  "pct": 45.7,
+  "count": 35
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "AMC",
+  "ward": "ED",
+  "pct": 20.9,
+  "count": 177
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "AMC",
+  "ward": "ICU",
+  "pct": 52.4,
+  "count": 166
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "AMC",
+  "ward": "Medical",
+  "pct": 41.1,
+  "count": 231
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "AMC",
+  "ward": "Outpatient",
+  "pct": 14.7,
+  "count": 518
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "AMC",
+  "ward": "Surgical",
+  "pct": 36.4,
+  "count": 154
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CIP",
+  "ward": "ED",
+  "pct": 29.1,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CIP",
+  "ward": "ICU",
+  "pct": 65.4,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CIP",
+  "ward": "Medical",
+  "pct": 47.3,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CIP",
+  "ward": "Outpatient",
+  "pct": 29.5,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CIP",
+  "ward": "Surgical",
+  "pct": 39.8,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "COL",
+  "ward": "ED",
+  "pct": 3.4,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "COL",
+  "ward": "ICU",
+  "pct": 7.7,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "COL",
+  "ward": "Medical",
+  "pct": 4.5,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "COL",
+  "ward": "Outpatient",
+  "pct": 1.4,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "COL",
+  "ward": "Surgical",
+  "pct": 4.5,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CRO",
+  "ward": "ED",
+  "pct": 41.9,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CRO",
+  "ward": "ICU",
+  "pct": 39.2,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CRO",
+  "ward": "Medical",
+  "pct": 45.3,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CRO",
+  "ward": "Outpatient",
+  "pct": 50.7,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "CRO",
+  "ward": "Surgical",
+  "pct": 41.4,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "FEP",
+  "ward": "ED",
+  "pct": 36.5,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "FEP",
+  "ward": "ICU",
+  "pct": 77.7,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "FEP",
+  "ward": "Medical",
+  "pct": 51.7,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "FEP",
+  "ward": "Outpatient",
+  "pct": 19.9,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "FEP",
+  "ward": "Surgical",
+  "pct": 51.9,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "GEN",
+  "ward": "ED",
+  "pct": 36.2,
+  "count": 177
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "GEN",
+  "ward": "ICU",
+  "pct": 63.3,
+  "count": 166
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "GEN",
+  "ward": "Medical",
+  "pct": 44.2,
+  "count": 231
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "GEN",
+  "ward": "Outpatient",
+  "pct": 30.7,
+  "count": 518
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "GEN",
+  "ward": "Surgical",
+  "pct": 38.3,
+  "count": 154
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "MEM",
+  "ward": "ED",
+  "pct": 8.8,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "MEM",
+  "ward": "ICU",
+  "pct": 42.3,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "MEM",
+  "ward": "Medical",
+  "pct": 21.9,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "MEM",
+  "ward": "Outpatient",
+  "pct": 6.2,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "MEM",
+  "ward": "Surgical",
+  "pct": 25.6,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "SXT",
+  "ward": "ED",
+  "pct": 41.9,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "SXT",
+  "ward": "ICU",
+  "pct": 65.4,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "SXT",
+  "ward": "Medical",
+  "pct": 49.8,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "SXT",
+  "ward": "Outpatient",
+  "pct": 38.4,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "SXT",
+  "ward": "Surgical",
+  "pct": 46.6,
+  "count": 133
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "TZP",
+  "ward": "ED",
+  "pct": 10.8,
+  "count": 148
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "TZP",
+  "ward": "ICU",
+  "pct": 41.5,
+  "count": 130
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "TZP",
+  "ward": "Medical",
+  "pct": 26.4,
+  "count": 201
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "TZP",
+  "ward": "Outpatient",
+  "pct": 10.3,
+  "count": 146
+ },
+ {
+  "organism": "K. pneumoniae",
+  "antibiotic": "TZP",
+  "ward": "Surgical",
+  "pct": 29.3,
+  "count": 133
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CAZ",
+  "ward": "ED",
+  "pct": 100.0,
+  "count": 114
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CAZ",
+  "ward": "ICU",
+  "pct": 100.0,
+  "count": 108
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CAZ",
+  "ward": "Medical",
+  "pct": 100.0,
+  "count": 163
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CAZ",
+  "ward": "Outpatient",
+  "pct": 100.0,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CAZ",
+  "ward": "Surgical",
+  "pct": 100.0,
+  "count": 105
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CIP",
+  "ward": "ED",
+  "pct": 35.1,
+  "count": 114
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CIP",
+  "ward": "ICU",
+  "pct": 52.3,
+  "count": 109
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CIP",
+  "ward": "Medical",
+  "pct": 49.1,
+  "count": 163
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CIP",
+  "ward": "Outpatient",
+  "pct": 32.2,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "CIP",
+  "ward": "Surgical",
+  "pct": 45.8,
+  "count": 107
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "COL",
+  "ward": "ED",
+  "pct": 1.8,
+  "count": 114
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "COL",
+  "ward": "ICU",
+  "pct": 0.9,
+  "count": 109
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "COL",
+  "ward": "Medical",
+  "pct": 7.4,
+  "count": 163
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "COL",
+  "ward": "Outpatient",
+  "pct": 1.7,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "COL",
+  "ward": "Surgical",
+  "pct": 4.7,
+  "count": 107
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "FEP",
+  "ward": "ED",
+  "pct": 100.0,
+  "count": 114
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "FEP",
+  "ward": "ICU",
+  "pct": 100.0,
+  "count": 108
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "FEP",
+  "ward": "Medical",
+  "pct": 100.0,
+  "count": 163
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "FEP",
+  "ward": "Outpatient",
+  "pct": 100.0,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "FEP",
+  "ward": "Surgical",
+  "pct": 100.0,
+  "count": 105
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "MEM",
+  "ward": "ED",
+  "pct": 24.6,
+  "count": 114
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "MEM",
+  "ward": "ICU",
+  "pct": 51.4,
+  "count": 109
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "MEM",
+  "ward": "Medical",
+  "pct": 35.6,
+  "count": 163
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "MEM",
+  "ward": "Outpatient",
+  "pct": 25.2,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "MEM",
+  "ward": "Surgical",
+  "pct": 33.6,
+  "count": 107
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "TZP",
+  "ward": "ED",
+  "pct": 100.0,
+  "count": 113
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "TZP",
+  "ward": "ICU",
+  "pct": 100.0,
+  "count": 109
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "TZP",
+  "ward": "Medical",
+  "pct": 100.0,
+  "count": 160
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "TZP",
+  "ward": "Outpatient",
+  "pct": 100.0,
+  "count": 115
+ },
+ {
+  "organism": "P. aeruginosa",
+  "antibiotic": "TZP",
+  "ward": "Surgical",
+  "pct": 100.0,
+  "count": 105
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CIP",
+  "ward": "ED",
+  "pct": 42.4,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CIP",
+  "ward": "ICU",
+  "pct": 46.6,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CIP",
+  "ward": "Medical",
+  "pct": 46.1,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CIP",
+  "ward": "Outpatient",
+  "pct": 46.1,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CIP",
+  "ward": "Surgical",
+  "pct": 42.0,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CLI",
+  "ward": "ED",
+  "pct": 50.6,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CLI",
+  "ward": "ICU",
+  "pct": 57.3,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CLI",
+  "ward": "Medical",
+  "pct": 53.2,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CLI",
+  "ward": "Outpatient",
+  "pct": 55.3,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "CLI",
+  "ward": "Surgical",
+  "pct": 48.7,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "GEN",
+  "ward": "ED",
+  "pct": 21.5,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "GEN",
+  "ward": "ICU",
+  "pct": 23.6,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "GEN",
+  "ward": "Medical",
+  "pct": 27.5,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "GEN",
+  "ward": "Outpatient",
+  "pct": 17.8,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "GEN",
+  "ward": "Surgical",
+  "pct": 18.1,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "OXA",
+  "ward": "ED",
+  "pct": 43.6,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "OXA",
+  "ward": "ICU",
+  "pct": 56.7,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "OXA",
+  "ward": "Medical",
+  "pct": 50.4,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "OXA",
+  "ward": "Outpatient",
+  "pct": 45.4,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "OXA",
+  "ward": "Surgical",
+  "pct": 51.8,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "PEN",
+  "ward": "ED",
+  "pct": 95.3,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "PEN",
+  "ward": "ICU",
+  "pct": 96.1,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "PEN",
+  "ward": "Medical",
+  "pct": 92.6,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "PEN",
+  "ward": "Outpatient",
+  "pct": 93.4,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "PEN",
+  "ward": "Surgical",
+  "pct": 92.7,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "SXT",
+  "ward": "ED",
+  "pct": 11.6,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "SXT",
+  "ward": "ICU",
+  "pct": 9.6,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "SXT",
+  "ward": "Medical",
+  "pct": 10.9,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "SXT",
+  "ward": "Outpatient",
+  "pct": 12.5,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "SXT",
+  "ward": "Surgical",
+  "pct": 11.4,
+  "count": 193
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "VAN",
+  "ward": "ED",
+  "pct": 0.0,
+  "count": 172
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "VAN",
+  "ward": "ICU",
+  "pct": 0.0,
+  "count": 178
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "VAN",
+  "ward": "Medical",
+  "pct": 0.0,
+  "count": 284
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "VAN",
+  "ward": "Outpatient",
+  "pct": 0.0,
+  "count": 152
+ },
+ {
+  "organism": "S. aureus",
+  "antibiotic": "VAN",
+  "ward": "Surgical",
+  "pct": 0.0,
+  "count": 193
+ }
+]
